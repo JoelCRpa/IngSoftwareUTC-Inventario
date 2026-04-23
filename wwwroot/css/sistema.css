@@ -1,0 +1,633 @@
+﻿/* ==================== ANIMACIONES ==================== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.animate-fade {
+    animation: fadeIn 0.4s ease-out forwards;
+}
+
+.animate-slide {
+    animation: slideIn 0.5s ease-out forwards;
+}
+
+.animate-float {
+    animation: float 3s ease-in-out infinite;
+}
+
+/* ==================== GRADIENTES DEL SISTEMA ==================== */
+.bg-gradient-sistema {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.bg-gradient-sistema-light {
+    background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%);
+}
+
+.text-gradient-sistema {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* ==================== HERO ==================== */
+.hero-sistema {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    position: relative;
+    overflow: hidden;
+    border-radius: 1rem;
+}
+
+    .hero-sistema::before {
+        content: '';
+        position: absolute;
+        width: 200%;
+        height: 200%;
+        top: -50%;
+        left: -50%;
+        background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+        background-size: 40px 40px;
+        opacity: 0.3;
+    }
+
+/* ==================== TARJETAS ==================== */
+.card-moderno {
+    background: white;
+    border-radius: 1rem;
+    border: 1px solid #e9d5ff;
+    transition: all 0.3s ease;
+}
+
+    .card-moderno:hover {
+        border-color: #667eea;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px -8px rgba(102, 126, 234, 0.2);
+    }
+
+.card-accion {
+    background: linear-gradient(135deg, #ffffff 0%, #faf5ff 100%);
+    border-radius: 1rem;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(102, 126, 234, 0.15);
+    cursor: pointer;
+}
+
+    .card-accion:hover {
+        transform: translateY(-4px);
+        border-color: #667eea;
+        box-shadow: 0 12px 25px -10px rgba(102, 126, 234, 0.25);
+    }
+
+.card-tip {
+    background: linear-gradient(135deg, #fef9e6 0%, #fff4e0 100%);
+    border-radius: 1rem;
+    border-left: 5px solid #f59e0b;
+    padding: 1.25rem;
+    transition: all 0.3s ease;
+}
+
+    .card-tip:hover {
+        box-shadow: 0 8px 20px -8px rgba(245, 158, 11, 0.2);
+        transform: translateX(5px);
+    }
+
+.tip-icon {
+    background: #f59e0b;
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+    .tip-icon i {
+        font-size: 1.4rem;
+        color: white;
+    }
+
+/* ==================== TABLA MODERNA ==================== */
+.table-moderna {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+    .table-moderna thead tr {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .table-moderna th {
+        padding: 1rem;
+        color: white;
+        font-weight: 600;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .table-moderna td {
+        padding: 1rem;
+        border-bottom: 1px solid #f3e8ff;
+        vertical-align: middle;
+    }
+
+    .table-moderna tbody tr {
+        transition: all 0.2s ease;
+    }
+
+        .table-moderna tbody tr:hover {
+            background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%);
+        }
+
+.thead-sistema {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+/* ==================== BADGES ==================== */
+.badge-stock {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.75rem;
+    border-radius: 2rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+    .badge-stock.normal {
+        background: #dcfce7;
+        color: #15803d;
+    }
+
+    .badge-stock.bajo {
+        background: #fef3c7;
+        color: #b45309;
+    }
+
+    .badge-stock.critico {
+        background: #fee2e2;
+        color: #b91c1c;
+    }
+
+/* ==================== BOTONES ==================== */
+.btn-sistema {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white !important;
+    border: none;
+    transition: all 0.3s ease;
+}
+
+    .btn-sistema:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px -10px rgba(102, 126, 234, 0.4);
+        color: white !important;
+    }
+
+.btn-entrada {
+    background: #10b981;
+    color: white;
+}
+
+    .btn-entrada:hover {
+        background: #059669;
+        transform: translateY(-1px);
+        color: white;
+    }
+
+.btn-salida {
+    background: #f59e0b;
+    color: white;
+}
+
+    .btn-salida:hover {
+        background: #d97706;
+        transform: translateY(-1px);
+        color: white;
+    }
+
+.btn-editar {
+    background: #6366f1;
+    color: white;
+}
+
+    .btn-editar:hover {
+        background: #4f46e5;
+        transform: translateY(-1px);
+        color: white;
+    }
+
+.btn-eliminar {
+    background: #ef4444;
+    color: white;
+}
+
+    .btn-eliminar:hover {
+        background: #dc2626;
+        transform: translateY(-1px);
+        color: white;
+    }
+
+.btn-accion {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    border: none;
+    cursor: pointer;
+}
+
+/* ==================== ICONOS ==================== */
+.icon-accion {
+    width: 48px;
+    height: 48px;
+    border-radius: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    flex-shrink: 0;
+}
+
+.icon-modulo {
+    width: 45px;
+    height: 45px;
+    border-radius: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+    .icon-modulo.inventario {
+        background: linear-gradient(135deg, #667eea20, #764ba220);
+        color: #667eea;
+    }
+
+    .icon-modulo.movimientos {
+        background: linear-gradient(135deg, #10b98120, #05966920);
+        color: #10b981;
+    }
+
+    .icon-modulo.reportes {
+        background: linear-gradient(135deg, #f9731620, #ea580c20);
+        color: #f97316;
+    }
+
+    .icon-modulo.alertas {
+        background: linear-gradient(135deg, #eab30820, #ca8a0420);
+        color: #eab308;
+    }
+
+/* ==================== MODAL ==================== */
+.modal-content-moderno {
+    border-radius: 1rem;
+    border: none;
+    box-shadow: 0 25px 40px -12px rgba(0,0,0,0.25);
+}
+
+.modal-header-moderno, .modal-header-sistema {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 1rem 1rem 0 0;
+    padding: 1rem 1.5rem;
+}
+
+    .modal-header-sistema .btn-close {
+        filter: brightness(0) invert(1);
+    }
+
+/* ==================== ALERTAS ==================== */
+.alert-success {
+    background: #dcfce7;
+    border-left: 4px solid #10b981;
+    color: #15803d;
+    border-radius: 0.75rem;
+}
+
+.alert-danger {
+    background: #fee2e2;
+    border-left: 4px solid #ef4444;
+    color: #b91c1c;
+    border-radius: 0.75rem;
+}
+
+/* ==================== GRIDS ==================== */
+.grid-acciones {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.25rem;
+}
+
+.grid-modulos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+}
+
+/* ==================== MENÚ PERFIL ==================== */
+.nav-pills .nav-link.active {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white !important;
+}
+
+.nav-pills .nav-link:hover:not(.active) {
+    background-color: #f3e8ff;
+    color: #667eea;
+}
+
+/* ==================== ESTRUCTURA BASE Y FOOTER ==================== */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: #f8fafc;
+}
+
+.site-wrapper, .main-content {
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1 0 auto;
+}
+
+footer {
+    flex-shrink: 0;
+    margin-top: auto;
+    background-color: #f8f9fa;
+    border-top: 1px solid #e9ecef;
+    color: #6c757d;
+    font-size: 0.85rem;
+    padding: 0.8rem 0;
+}
+
+    footer a {
+        color: #667eea;
+        text-decoration: none;
+    }
+
+        footer a:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+
+.main-container {
+    width: 100%;
+    max-width: 100%;
+    padding-right: 15px;
+    padding-left: 15px;
+    margin-right: auto;
+    margin-left: auto;
+}
+
+/* ==================== NOTIFICACIONES ==================== */
+.notificaciones-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    overflow: hidden;
+}
+
+    .notificaciones-header::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -20%;
+        width: 200px;
+        height: 200px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+    }
+
+    .notificaciones-header h1 {
+        color: white;
+        font-size: 1.5rem;
+        font-weight: bold;
+        margin-bottom: 0.25rem;
+    }
+
+    .notificaciones-header p {
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 0.875rem;
+    }
+
+.notificaciones-badge {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(4px);
+    border-radius: 2rem;
+    padding: 0.5rem 1rem;
+    color: white;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.notificacion-card {
+    background: white;
+    border-radius: 1rem;
+    transition: all 0.3s ease;
+    border: 1px solid #e9d5ff;
+    margin-bottom: 1rem;
+}
+
+    .notificacion-card:hover {
+        transform: translateY(-3px);
+        border-color: #667eea;
+        box-shadow: 0 12px 20px -12px rgba(102, 126, 234, 0.2);
+    }
+
+.notificacion-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+    .notificacion-icon.stock {
+        background: linear-gradient(135deg, #fef3c7, #fde68a);
+        color: #d97706;
+    }
+
+    .notificacion-icon.caducidad {
+        background: linear-gradient(135deg, #fee2e2, #fecaca);
+        color: #dc2626;
+    }
+
+.gravedad-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 2rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+    .gravedad-badge.alta {
+        background: #fee2e2;
+        color: #b91c1c;
+    }
+
+    .gravedad-badge.media {
+        background: #fef3c7;
+        color: #b45309;
+    }
+
+    .gravedad-badge.baja {
+        background: #dcfce7;
+        color: #15803d;
+    }
+
+.btn-notificacion {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1.25rem;
+    border-radius: 2rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    background: white;
+    border: 1px solid #e9d5ff;
+    color: #4b5563;
+    transition: all 0.2s ease;
+}
+
+    .btn-notificacion:hover {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-color: transparent;
+        color: white;
+        transform: translateY(-1px);
+    }
+
+.notificaciones-footer {
+    border-top: 1px solid #e9eef3;
+    padding: 1rem 1.5rem;
+    background: #fafbfc;
+    border-radius: 0 0 1rem 1rem;
+}
+
+/* ==================== RESPONSIVE GLOBAL ==================== */
+@media (max-width: 768px) {
+    .table-moderna th, .table-moderna td {
+        padding: 0.75rem;
+        font-size: 0.8rem;
+    }
+
+    .btn-accion {
+        padding: 0.25rem 0.5rem;
+        font-size: 0.7rem;
+    }
+
+    .grid-acciones, .grid-modulos {
+        gap: 1rem;
+    }
+
+    .navbar-brand {
+        font-size: 1rem;
+    }
+
+    .nav-link i {
+        margin-right: 0.3rem;
+    }
+
+    .btn-sistema {
+        padding: 0.3rem 0.8rem;
+        font-size: 0.8rem;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    h2 {
+        font-size: 1.2rem;
+    }
+
+    .card-moderno, .card-accion {
+        padding: 0.8rem !important;
+    }
+
+    footer {
+        font-size: 0.7rem;
+        padding: 0.5rem 0;
+    }
+
+        footer .container-fluid {
+            text-align: center;
+        }
+
+        footer .row {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        footer .col-md-6 {
+            text-align: center !important;
+        }
+}
+
+@media (max-width: 576px) {
+    .navbar-brand {
+        font-size: 0.9rem;
+    }
+
+    .btn-sistema {
+        font-size: 0.7rem;
+        padding: 0.2rem 0.6rem;
+    }
+
+    footer {
+        font-size: 0.65rem;
+    }
+}

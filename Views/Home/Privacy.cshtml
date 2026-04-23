@@ -1,0 +1,137 @@
+﻿@{
+    ViewData["Title"] = "Acerca del Sistema";
+}
+
+<div class="container py-4">
+    <!-- Encabezado -->
+    <div class="text-center mb-5">
+        <h1 class="display-4 fw-bold" style="color: #2c3e50;">
+            <i class="fas fa-store-alt me-3" style="color: #667eea;"></i>
+            GestionInventario
+        </h1>
+        <p class="lead text-muted">Sistema de Gestión de Inventario para Supermercados</p>
+        <div class="d-flex justify-content-center gap-3 mt-3">
+            <span class="badge bg-primary">v1.0.0</span>
+            <span class="badge bg-success">Producción</span>
+            <span class="badge bg-info">Active</span>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Descripción del Sistema -->
+        <div class="col-md-6">
+            <div class="card shadow-sm h-100">
+                <div class="card-header" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                    <h5 class="mb-0">
+                        <i class="fas fa-info-circle me-2"></i> Acerca del Sistema
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">
+                        <strong>GestionInventario</strong> es una plataforma integral diseñada para optimizar
+                        el control de inventario en supermercados y negocios de retail. Desarrollado con
+                        tecnologías modernas, permite gestionar productos, controlar stock en tiempo real,
+                        administrar usuarios con diferentes niveles de acceso y generar reportes profesionales.
+                    </p>
+                    <p class="card-text mt-3">
+                        El sistema fue desarrollado como parte de un proyecto académico, implementando
+                        las mejores prácticas de desarrollo de software, autenticación segura y diseño responsivo.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tecnologías Utilizadas -->
+        <div class="col-md-6">
+            <div class="card shadow-sm h-100">
+                <div class="card-header" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                    <h5 class="mb-0">
+                        <i class="fas fa-code me-2"></i> Tecnologías
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-6">
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="fab fa-microsoft text-primary me-2"></i> .NET 8</li>
+                                <li class="mb-2"><i class="fas fa-database text-info me-2"></i> SQLite</li>
+                                <li class="mb-2"><i class="fab fa-bootstrap text-purple me-2"></i> Bootstrap 5</li>
+                                <li class="mb-2"><i class="fab fa-js text-warning me-2"></i> JavaScript</li>
+                            </ul>
+                        </div>
+                        <div class="col-6">
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="fas fa-chart-line text-success me-2"></i> Rotativa (PDF)</li>
+                                <li class="mb-2"><i class="fas fa-shield-alt text-danger me-2"></i> Identity (Auth)</li>
+                                <li class="mb-2"><i class="fab fa-css3-alt text-info me-2"></i> CSS3 / Tailwind</li>
+                                <li class="mb-2"><i class="fas fa-font-awesome text-primary me-2"></i> Font Awesome</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Características Principales -->
+        <div class="col-md-6">
+            <div class="card shadow-sm h-100">
+                <div class="card-header" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                    <h5 class="mb-0">
+                        <i class="fas fa-star me-2"></i> Características
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Gestión completa de productos</li>
+                        <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Control de stock en tiempo real</li>
+                        <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Autenticación de dos factores (MFA)</li>
+                        <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Roles (Administrador / Colaborador)</li>
+                        <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Reportes en PDF con filtros</li>
+                        <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Notificaciones de stock bajo y caducidad</li>
+                        <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> Diseño responsivo para móviles</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seguridad y Políticas -->
+        <div class="col-md-6">
+            <div class="card shadow-sm h-100">
+                <div class="card-header" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                    <h5 class="mb-0">
+                        <i class="fas fa-shield-alt me-2"></i> Seguridad y Políticas
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="fas fa-lock text-danger me-2"></i> Autenticación con Identity Framework</li>
+                        <li class="mb-2"><i class="fas fa-key text-warning me-2"></i> Contraseñas hasheadas con BCrypt</li>
+                        <li class="mb-2"><i class="fas fa-clock me-2"></i> Bloqueo tras 3 intentos fallidos (5 minutos)</li>
+                        <li class="mb-2"><i class="fas fa-user-shield me-2"></i> Control de acceso basado en roles (RBAC)</li>
+                        <li class="mb-2"><i class="fas fa-database me-2"></i> Datos almacenados localmente en SQLite</li>
+                        <li class="mb-2"><i class="fas fa-file-alt me-2"></i> Reportes confidenciales con marca de agua</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer de información adicional -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="card shadow-sm bg-light">
+                <div class="card-body text-center">
+                    <i class="fas fa-copyright me-1"></i> 2026 GestionInventario - Todos los derechos reservados
+                    <br>
+                    <small class="text-muted">
+                        Desarrollado con <i class="fas fa-heart text-danger"></i> para optimizar la gestión de inventarios
+                    </small>
+                    <hr class="my-2">
+                    <small class="text-muted">
+                        Este sistema es confidencial y su uso está restringido a personal autorizado.
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

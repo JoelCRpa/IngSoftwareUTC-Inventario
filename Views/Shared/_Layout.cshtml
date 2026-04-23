@@ -1,0 +1,121 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>@ViewData["Title"] - GestionInventario</title>
+    <link rel="stylesheet" href="~/css/sistema.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/custom.css" asp-append-version="true" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/GestionInventario.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+    <div class="site-wrapper">
+        <header>
+            <nav class="navbar navbar-expand-md navbar-custom">
+                <div class="container-fluid px-3 px-md-4">
+                    <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">
+                        <i class="fas fa-store-alt me-1"></i>GestionInventario
+                    </a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain"
+                            aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navbarMain">
+                        <ul class="navbar-nav me-auto mb-2 mb-md-0">
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Home" asp-action="Index">
+                                    <i class="fas fa-home"></i> Home
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Productos" asp-action="Index">
+                                    <i class="fas fa-box"></i> Inventario
+                                </a>
+                            </li>
+
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-controller="Usuarios" asp-action="Index">
+                                        <i class="fas fa-users"></i> Usuarios
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-controller="Reportes" asp-action="Index">
+                                        <i class="fas fa-chart-bar"></i> Reportes
+                                    </a>
+                                </li>
+                            }
+
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Home" asp-action="Privacy">
+                                    <i class="fas fa-lock"></i> Privacy
+                                </a>
+                            </li>
+                        </ul>
+
+                        @if (User.Identity.IsAuthenticated)
+                        {
+                            <ul class="navbar-nav">
+                                <li class="nav-item">
+                                    <a class="nav-link position-relative" asp-controller="Notificaciones" asp-action="Index">
+                                        <i class="fas fa-bell fa-lg"></i>
+                                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="notificacionBadge" style="display:none;">0</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        }
+
+                        <partial name="_LoginPartial" />
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <main>
+            <div class="container-fluid px-3 px-md-4 py-3">
+                @RenderBody()
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <div class="container-fluid px-3 px-md-4 text-center">
+            <span>&copy; 2026 - GestionInventario</span>
+            <span class="mx-2">|</span>
+            <a asp-area="" asp-controller="Home" asp-action="Privacy">Política de privacidad</a>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @if (User.Identity.IsAuthenticated)
+    {
+        <script>
+            function actualizarNotificaciones() {
+                fetch('/Notificaciones/ObtenerContador')
+                    .then(response => response.json())
+                    .then(data => {
+                        const badge = document.getElementById('notificacionBadge');
+                        if (data.count > 0) {
+                            badge.textContent = data.count;
+                            badge.style.display = 'inline';
+                        } else {
+                            badge.style.display = 'none';
+                        }
+                    })
+                    .catch(error => console.error('Error al obtener notificaciones:', error));
+            }
+            actualizarNotificaciones();
+            setInterval(actualizarNotificaciones, 30000);
+        </script>
+    }
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

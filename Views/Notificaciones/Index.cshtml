@@ -1,0 +1,100 @@
+﻿@model IEnumerable<GestionInventario.Services.Notificacion>
+
+@{
+    ViewData["Title"] = "Notificaciones";
+}
+
+<div class="animate-fade">
+    <!-- Header -->
+    <div class="notificaciones-header">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+            <div>
+                <h1>
+                    <i class="fas fa-bell mr-2"></i>@ViewData["Title"]
+                </h1>
+                <p>Alertas y notificaciones del sistema</p>
+            </div>
+            <div class="notificaciones-badge">
+                <i class="fas fa-envelope"></i>
+                <span>@Model.Count() pendientes</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lista de notificaciones -->
+    @if (!Model.Any())
+    {
+        <div class="card-moderno text-center py-12">
+            <div class="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="fas fa-check-circle text-4xl text-green-500"></i>
+            </div>
+            <h3 class="text-xl font-semibold text-gray-700 mb-2">¡Todo en orden!</h3>
+            <p class="text-gray-500">No hay notificaciones pendientes en este momento.</p>
+        </div>
+    }
+    else
+    {
+        <div class="space-y-4">
+            @foreach (var item in Model)
+            {
+                string gravedadClase = item.Gravedad == "Alta" ? "alta" : (item.Gravedad == "Media" ? "media" : "baja");
+                string iconoTipo = item.Tipo == "Caducidad" ? "caducidad" : "stock";
+                string icono = item.Tipo == "Caducidad" ? "fa-calendar-times" : "fa-exclamation-triangle";
+
+                <div class="notificacion-card p-4">
+                    <div class="flex flex-col md:flex-row gap-4">
+                        <!-- Icono grande -->
+                        <div class="notificacion-icon @iconoTipo">
+                            <i class="fas @icono text-2xl"></i>
+                        </div>
+
+                        <!-- Contenido -->
+                        <div class="flex-1">
+                            <div class="flex flex-wrap items-center gap-3 mb-2">
+                                <h3 class="font-bold text-gray-800 text-lg">@item.Tipo</h3>
+                                <span class="gravedad-badge @gravedadClase">
+                                    <i class="fas fa-flag"></i> Gravedad: @item.Gravedad
+                                </span>
+                                @if (item.ProductoId.HasValue)
+                                {
+                                    <span class="text-xs text-gray-400 bg-gray-100 px-2 py-1 rounded-full">
+                                        <i class="fas fa-box"></i> ID: @item.ProductoId
+                                    </span>
+                                }
+                            </div>
+                            <p class="text-gray-600 text-sm mb-2">@item.Mensaje</p>
+                            <div class="flex items-center gap-3 text-xs text-gray-400">
+                                <span><i class="fas fa-clock"></i> @item.Fecha.ToString("dd/MM/yyyy HH:mm")</span>
+                            </div>
+                        </div>
+
+                        <!-- Botón acción -->
+                        @if (item.ProductoId.HasValue)
+                        {
+                            <div class="flex-shrink-0">
+                                <a asp-controller="Productos" asp-action="Edit" asp-route-id="@item.ProductoId"
+                                   class="btn-notificacion">
+                                    <i class="fas fa-eye"></i> Ver Producto
+                                </a>
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+    }
+
+    <!-- Footer -->
+    <div class="notificaciones-footer mt-4">
+        <div class="flex justify-center md:justify-between items-center gap-4 flex-wrap">
+            <div class="flex items-center gap-2 text-sm text-gray-500">
+                <i class="fas fa-sync-alt text-indigo-500"></i>
+                <span>Actualización automática cada <strong class="text-indigo-600">30 segundos</strong></span>
+            </div>
+            <div class="flex items-center gap-2 text-sm text-gray-500">
+                <i class="fas fa-bell text-gray-400"></i>
+                <span><strong class="text-gray-700">@Model.Count()</strong> notificaciones en total</span>
+            </div>
+        </div>
+    </div>
+</div>

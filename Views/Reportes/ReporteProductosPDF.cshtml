@@ -1,0 +1,187 @@
+﻿@model IEnumerable<GestionInventario.Models.Producto>
+
+@{
+    Layout = null;
+    var totalProductos = Model.Count();
+    var stockBajo = Model.Count(p => p.Cantidad <= p.CantidadMinima && p.Cantidad > 0);
+    var sinStock = Model.Count(p => p.Cantidad <= 0);
+    var stockNormal = totalProductos - stockBajo - sinStock;
+    var valorTotalInventario = Model.Sum(p => p.Precio * p.Cantidad);
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Reporte de Inventario</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .fecha {
+            text-align: center;
+            font-size: 10px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th {
+            background-color: #667eea;
+            color: white;
+            padding: 10px;
+            border: 1px solid #5a67d8;
+            text-align: left;
+            font-weight: bold;
+        }
+
+        td {
+            border: 1px solid #ddd;
+            padding: 8px;
+        }
+
+        .badge-normal {
+            background: #dcfce7;
+            color: #15803d;
+            padding: 3px 8px;
+            border-radius: 12px;
+            display: inline-block;
+        }
+
+        .badge-bajo {
+            background: #fef3c7;
+            color: #b45309;
+            padding: 3px 8px;
+            border-radius: 12px;
+            display: inline-block;
+        }
+
+        .badge-sin {
+            background: #fee2e2;
+            color: #b91c1c;
+            padding: 3px 8px;
+            border-radius: 12px;
+            display: inline-block;
+        }
+
+        .resumen {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .resumen-card {
+            flex: 1;
+            background: #f5f5f5;
+            text-align: center;
+            padding: 10px;
+            border-top: 3px solid #667eea;
+        }
+
+            .resumen-card .numero {
+                font-size: 20px;
+                font-weight: bold;
+            }
+
+        .footer {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 9px;
+            color: #999;
+            border-top: 1px solid #eee;
+            padding-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Reporte General de Inventario</h1>
+    <div class="fecha">Generado: @DateTime.Now.ToString("dd/MM/yyyy HH:mm")</div>
+
+    <!-- TABLA -->
+    <table>
+        <thead>
+            <tr>
+                <th>Código</th>
+                <th>Producto</th>
+                <th>Categoría</th>
+                <th>Precio</th>
+                <th>Stock</th>
+                <th>Mínimo</th>
+                <th>Estado</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.OrderBy(p => p.Categoria).ThenBy(p => p.Nombre))
+            {
+                string badgeClass = "";
+                string estadoTexto = "";
+                if (item.Cantidad <= 0)
+                {
+                    badgeClass = "badge-sin";
+                    estadoTexto = "Sin Stock";
+                }
+                else if (item.Cantidad <= item.CantidadMinima)
+                {
+                    badgeClass = "badge-bajo";
+                    estadoTexto = "Stock Bajo";
+                }
+                else
+                {
+                    badgeClass = "badge-normal";
+                    estadoTexto = "Normal";
+                }
+                <tr>
+                    <td>@item.Codigo</td>
+                    <td><strong>@item.Nombre</strong></td>
+                    <td>@item.Categoria</td>
+                    <td>@item.Precio.ToString("C2")</td>
+                    <td>@item.Cantidad</td>
+                    <td>@item.CantidadMinima</td>
+                    <td><span class="@badgeClass">@estadoTexto</span></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <!-- RESUMEN -->
+    <div class="resumen">
+        <div class="resumen-card"><div class="numero">@totalProductos</div><div>Total Productos</div></div>
+        <div class="resumen-card"><div class="numero">@stockNormal</div><div>Stock Normal</div></div>
+        <div class="resumen-card"><div class="numero">@stockBajo</div><div>Stock Bajo</div></div>
+        <div class="resumen-card"><div class="numero">@sinStock</div><div>Sin Stock</div></div>
+        <div class="resumen-card"><div class="numero">@valorTotalInventario.ToString("C2")</div><div>Valor Total</div></div>
+    </div>
+
+    <!-- ANÁLISIS -->
+    <div style="background: #f8f9fa; padding: 12px; margin-top: 15px; border-radius: 5px;">
+        <h3 style="margin: 0 0 10px 0; font-size: 14px; border-left: 4px solid #667eea; padding-left: 10px;">Análisis del Inventario</h3>
+        <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+            <div><strong>Salud:</strong> @(totalProductos > 0 ? Math.Round((double)(stockNormal) / totalProductos * 100, 1) : 0)% stock normal</div>
+            <div><strong>Críticos:</strong> @(stockBajo + sinStock) productos</div>
+            <div><strong>Valor promedio:</strong> @(totalProductos > 0 ? (valorTotalInventario / totalProductos).ToString("C2") : "0")</div>
+            <div><strong>Rotación:</strong> @(stockBajo > 0 ? "Alta demanda" : "Estable")</div>
+        </div>
+    </div>
+
+    <div class="footer">
+        GestionInventario - Reporte generado automáticamente
+    </div>
+
+</body>
+</html>

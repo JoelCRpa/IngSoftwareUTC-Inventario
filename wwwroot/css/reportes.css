@@ -1,0 +1,182 @@
+﻿/* ==================== ESTILOS PARA REPORTES PDF ==================== */
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 12px;
+    padding: 20px;
+    background: white;
+    margin: 0;
+}
+/* ==================== ESTILOS PARA REPORTES PDF ==================== */
+
+/* Colores del sistema */
+:root {
+    --primary: #667eea;
+    --primary-dark: #5a67d8;
+    --secondary: #764ba2;
+    --success: #48bb78;
+    --warning: #f6ad55;
+    --danger: #fc8181;
+    --dark: #2d3748;
+    --light: #f7fafc;
+}
+
+/* Encabezado principal */
+.reporte-titulo {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+    .reporte-titulo h1 {
+        color: var(--dark);
+        font-size: 24px;
+        font-weight: bold;
+        letter-spacing: 1px;
+        margin-bottom: 10px;
+    }
+
+    .reporte-titulo .barra {
+        width: 80px;
+        height: 4px;
+        background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+        margin: 0 auto;
+        border-radius: 2px;
+    }
+
+/* Tabla */
+.tabla-reporte {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    font-size: 11px;
+}
+
+    .tabla-reporte th {
+        background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+        color: white;
+        padding: 12px 8px;
+        text-align: center;
+        font-weight: 600;
+        font-size: 12px;
+    }
+
+    .tabla-reporte td {
+        border: 1px solid #e2e8f0;
+        padding: 8px;
+        text-align: center;
+        vertical-align: middle;
+    }
+
+    .tabla-reporte tr:nth-child(even) {
+        background-color: #f8fafc;
+    }
+
+/* Badges de estado */
+.estado-normal {
+    background: var(--success);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    display: inline-block;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.estado-bajo {
+    background: var(--warning);
+    color: #7c2d12;
+    padding: 4px 12px;
+    border-radius: 20px;
+    display: inline-block;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.estado-sin {
+    background: var(--danger);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    display: inline-block;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+/* Tarjetas de estadísticas */
+.stats-grid {
+    display: flex;
+    gap: 15px;
+    margin: 25px 0;
+    flex-wrap: wrap;
+}
+
+.stat-card {
+    flex: 1;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    color: white;
+}
+
+    .stat-card .numero {
+        font-size: 28px;
+        font-weight: bold;
+    }
+
+    .stat-card .label {
+        font-size: 11px;
+        opacity: 0.9;
+        margin-top: 5px;
+    }
+
+    .stat-card.primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .stat-card.success {
+        background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+    }
+
+    .stat-card.warning {
+        background: linear-gradient(135deg, #f6ad55 0%, #ed8936 100%);
+    }
+
+    .stat-card.danger {
+        background: linear-gradient(135deg, #fc8181 0%, #f56565 100%);
+    }
+
+    .stat-card.dark {
+        background: linear-gradient(135deg, #4a5568 0%, #2d3748 100%);
+    }
+
+/* Sección de análisis */
+.analisis {
+    margin-top: 25px;
+    background: #f8fafc;
+    border-radius: 12px;
+    padding: 15px;
+    border-left: 4px solid #667eea;
+}
+
+    .analisis h3 {
+        color: #2d3748;
+        font-size: 14px;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+
+    .analisis p {
+        font-size: 10px;
+        color: #4a5568;
+        margin: 5px 0;
+    }
+
+/* Footer */
+.footer {
+    margin-top: 30px;
+    text-align: center;
+    font-size: 8px;
+    color: #a0aec0;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 10px;
+}

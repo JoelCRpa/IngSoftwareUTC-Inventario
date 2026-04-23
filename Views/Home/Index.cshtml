@@ -1,0 +1,110 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="animate-slide">
+    <!-- HERO PRINCIPAL -->
+    <div class="hero-sistema rounded-2xl overflow-hidden shadow-lg mb-5">
+        <div class="relative z-10 p-5 md:p-8 text-white">
+            <div class="text-center">
+                <i class="fas fa-store-alt fa-3x mb-3"></i>
+                <h1 class="text-3xl md:text-4xl font-bold mb-2">
+                    ¡Hola, <span class="font-extrabold">@User.Identity?.Name?.Split('@')[0]</span>!
+                </h1>
+                <p class="text-indigo-100 max-w-2xl mx-auto">
+                    Sistema de gestión de inventario para supermercados.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- DESCRIPCIÓN DEL SISTEMA -->
+    <div class="row justify-content-center mb-5">
+        <div class="col-12 col-md-8 text-center">
+            <div class="card-moderno p-5">
+                <i class="fas fa-chart-line fa-3x text-indigo-500 mb-3"></i>
+                <h3 class="fw-bold text-gray-800 mb-3">Bienvenido a GestionInventario</h3>
+                <p class="text-muted">
+                    Este sistema te permite gestionar el inventario de tu supermercado de manera eficiente,
+                    controlando el stock, registrando movimientos y generando reportes.
+                </p>
+                <hr class="my-4">
+                <div class="row">
+                    <div class="col-6 col-md-3">
+                        <div class="text-center">
+                            <i class="fas fa-boxes fa-2x text-indigo-400 mb-2"></i>
+                            <p class="small text-muted mb-0">Inventario</p>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="text-center">
+                            <i class="fas fa-exchange-alt fa-2x text-emerald-400 mb-2"></i>
+                            <p class="small text-muted mb-0">Movimientos</p>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="text-center">
+                            <i class="fas fa-file-pdf fa-2x text-red-400 mb-2"></i>
+                            <p class="small text-muted mb-0">Reportes</p>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="text-center">
+                            <i class="fas fa-bell fa-2x text-yellow-400 mb-2"></i>
+                            <p class="small text-muted mb-0">Alertas</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- INFORMACIÓN DEL SISTEMA Y CONSEJOS -->
+    <div class="row g-4">
+        <div class="col-12 col-md-6">
+            <div class="card-tip p-4 h-100">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                    <div class="tip-icon">
+                        <i class="fas fa-info-circle fa-xl"></i>
+                    </div>
+                    <h5 class="fw-semibold text-gray-800 mb-0">Acerca del sistema</h5>
+                </div>
+                <p class="text-muted small mb-3">
+                    GestionInventario fue desarrollado para optimizar el control de inventario,
+                    permitiendo una gestión eficiente de productos, stock y usuarios.
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                    <span class="badge bg-light text-dark">.NET 8</span>
+                    <span class="badge bg-light text-dark">SQLite</span>
+                    <span class="badge bg-light text-dark">Bootstrap 5</span>
+                    <span class="badge bg-light text-dark">Identity</span>
+                    <span class="badge bg-light text-dark">Rotativa</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-6">
+            <div class="card-tip p-4 h-100">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                    <div class="tip-icon">
+                        <i class="fas fa-lightbulb fa-xl"></i>
+                    </div>
+                    <h5 class="fw-semibold text-gray-800 mb-0">Consejos útiles</h5>
+                </div>
+                <ul class="text-muted small mb-0 ps-3">
+                    <li class="mb-2">✓ Registra observaciones en cada movimiento de stock</li>
+                    <li class="mb-2">✓ Mantén actualizado el stock mínimo de cada producto</li>
+                    <li class="mb-2">✓ Revisa periódicamente las notificaciones</li>
+                    <li>✓ Utiliza los reportes PDF para análisis semanales</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- VERSIÓN -->
+    <div class="text-center mt-4">
+        <small class="text-muted">
+            <i class="fas fa-code-branch"></i> Versión 1.0.0
+        </small>
+    </div>
+</div>

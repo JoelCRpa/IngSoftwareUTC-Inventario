@@ -1,0 +1,189 @@
+﻿@model IEnumerable<GestionInventario.Models.MovimientoStock>
+
+@{
+    Layout = null;
+    var totalMovimientos = Model.Count();
+    var entradas = Model.Count(m => m.Tipo == "entrada");
+    var salidas = Model.Count(m => m.Tipo == "salida");
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Reporte de Movimientos</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .fecha {
+            text-align: center;
+            font-size: 10px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .filtros {
+            background: #f5f5f5;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid #667eea;
+            font-size: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th {
+            background-color: #667eea;
+            color: white;
+            padding: 10px;
+            border: 1px solid #5a67d8;
+            text-align: left;
+        }
+
+        td {
+            border: 1px solid #ddd;
+            padding: 8px;
+        }
+
+        .badge-entrada {
+            background: #dcfce7;
+            color: #15803d;
+            padding: 3px 8px;
+            border-radius: 12px;
+            display: inline-block;
+            font-weight: bold;
+        }
+
+        .badge-salida {
+            background: #fee2e2;
+            color: #b91c1c;
+            padding: 3px 8px;
+            border-radius: 12px;
+            display: inline-block;
+            font-weight: bold;
+        }
+
+        .resumen {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .resumen-card {
+            flex: 1;
+            background: #f5f5f5;
+            text-align: center;
+            padding: 10px;
+            border-top: 3px solid #667eea;
+        }
+
+            .resumen-card .numero {
+                font-size: 20px;
+                font-weight: bold;
+            }
+
+        .footer {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 9px;
+            color: #999;
+            border-top: 1px solid #eee;
+            padding-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Reporte de Movimientos de Stock</h1>
+    <div class="fecha">Generado: @DateTime.Now.ToString("dd/MM/yyyy HH:mm")</div>
+
+    <!-- Filtros aplicados -->
+    @if (ViewBag.FiltrosMovimientos != null)
+    {
+        var filtros = ViewBag.FiltrosMovimientos;
+        <div class="filtros">
+            <strong>Filtros aplicados:</strong><br />
+            @if (!string.IsNullOrEmpty(filtros.FechaDesde))
+            {
+                <span>📅 Desde: @filtros.FechaDesde</span>
+        
+                <br />
+            }
+            @if (!string.IsNullOrEmpty(filtros.FechaHasta))
+            {
+                <span>📅 Hasta: @filtros.FechaHasta</span>
+        
+                <br />
+            }
+            @if (filtros.ProductoId > 0)
+            {
+                <span>📦 Producto ID: @filtros.ProductoId</span>
+        
+                <br />
+            }
+            @if (!string.IsNullOrEmpty(filtros.Tipo))
+            {
+                <span>🏷️ Tipo: @(filtros.Tipo == "entrada" ? "Entrada" : "Salida")</span>
+            }
+            @if (string.IsNullOrEmpty(filtros.FechaDesde) && string.IsNullOrEmpty(filtros.FechaHasta) && filtros.ProductoId <= 0 && string.IsNullOrEmpty(filtros.Tipo))
+            {
+                <span>Sin filtros - Reporte completo</span>
+            }
+        </div>
+    }
+
+    <!-- TABLA -->
+    <table>
+        <thead>
+            <tr>
+                <th>Fecha</th>
+                <th>Producto</th>
+                <th>Tipo</th>
+                <th>Cantidad</th>
+                <th>Usuario</th>
+                <th>Observación</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.OrderByDescending(m => m.Fecha))
+            {
+                <tr>
+                    <td>@item.Fecha.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td><strong>@item.Producto?.Nombre</strong></td>
+                    <td><span class="@(item.Tipo == "entrada" ? "badge-entrada" : "badge-salida")">@(item.Tipo == "entrada" ? "ENTRADA" : "SALIDA")</span></td>
+                    <td>@item.Cantidad</td>
+                    <td>@item.Usuario?.UserName</td>
+                    <td>@item.Observacion</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <!-- RESUMEN -->
+    <div class="resumen">
+        <div class="resumen-card"><div class="numero">@totalMovimientos</div><div>Total Movimientos</div></div>
+        <div class="resumen-card"><div class="numero">@entradas</div><div>Entradas</div></div>
+        <div class="resumen-card"><div class="numero">@salidas</div><div>Salidas</div></div>
+    </div>
+
+    <div class="footer">
+        GestionInventario - Reporte generado automáticamente
+    </div>
+
+</body>
+</html>
